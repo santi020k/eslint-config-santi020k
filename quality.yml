@@ -1,0 +1,78 @@
+# yaml-language-server: $schema=https://quality.santi020k.com/quality.schema.json
+# `quality check` type-checks, builds and tests the package, then runs Pawl, Tilde, actionlint and
+# the check that the social image matches og.config.mjs.
+version: 1
+stack:
+  required: [quality, pawl, commitprompt, tilde, og]
+output: pretty
+tools:
+  actionlint:
+    enabled: true
+    required: true
+  # ESLint is what this package configures. tests/ runs it on the published build; Pawl lints the code.
+  eslint:
+    enabled: false
+  prettier:
+    enabled: false
+  santi-og:
+    enabled: true
+    required: true
+  tilde:
+    enabled: true
+    required: true
+tasks:
+  pawl:
+    name: Pawl (Biome) lint and format policy
+    command: pnpm
+    args: [--silent, exec, pawl, check, --ci, --format, json]
+    required: true
+    parser: pawl-json
+  typecheck:
+    name: Type-check with TypeScript 7
+    command: pnpm
+    args: [run, typecheck]
+    required: true
+    parser: generic
+    inputs: [src/, tsconfig.json, tsup.config.ts, package.json, pnpm-lock.yaml]
+  test:
+    name: Build the package and lint sample files with every option
+    command: pnpm
+    args: [run, test]
+    required: true
+    parser: generic
+    inputs: [src/, tests/, tsconfig.json, tsup.config.ts, package.json, pnpm-lock.yaml]
+hooks:
+  pre-commit:
+    steps:
+      - name: Check changed files with Pawl
+        command: pnpm
+        args: [--silent, exec, pawl, check, --changed, --ci, --format, json]
+        parser: pawl-json
+  commit-msg:
+    steps:
+      # Reads .commitlintrc.json, the rules Commitprompt also follows, without starting Node.js.
+      - name: Validate commit message
+        command: quality
+        args: [commit, check]
+        pass_hook_args: true
+  pre-pull:
+    steps:
+      - name: Check local changes for whitespace errors
+        command: git
+        args: [diff, --check, HEAD, --]
+  pre-push:
+    steps:
+      - name: Check tool versions
+        command: quality
+        args: [stack, check]
+      - name: Verify the frozen lockfile
+        command: pnpm
+        args: [install, --frozen-lockfile, --lockfile-only, --ignore-scripts]
+      - name: Run the full gate
+        command: quality
+        args: [check, --require-checks, --fail-fast]
+# .github/workflows/release.yml publishes, and only when a maintainer starts it.
+release:
+  repository: santi020k/eslint-config-santi020k
+  workspace:
+    tag: v{version}

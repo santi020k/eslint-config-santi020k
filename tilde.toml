@@ -1,0 +1,19 @@
+# Spelling policy for Tilde. Accept a project word with `pnpm exec tilde ignore <word>`.
+languages = ["en"]
+words = [
+  "commitprompt",
+  "commonmark",
+  "multilines", # react/jsx-wrap-multilines
+  "pricng", # The typo that tests/config.test.mjs expects CSpell to report
+  "santi",
+  "stnl", # A tag prefix that Stencil reserves
+  "vdom",
+]
+
+[files]
+exclude = [
+  ".pawl/",
+  # Generated from commit messages until 3.2.8
+  "CHANGELOG.md",
+  "pnpm-lock.yaml",
+]
