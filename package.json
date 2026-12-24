@@ -1,129 +1,116 @@
 {
   "name": "@santi020k/eslint-config-santi020k",
   "version": "3.2.8",
-  "description": "A comprehensive ESLint configuration package for JavaScript, TypeScript, and React projects, including popular plugins and custom rules for consistent coding style.",
+  "description": "Retired ESLint 9 flat config for JavaScript, TypeScript and React. Move to Pawl: https://pawl.santi020k.com",
+  "keywords": [
+    "eslint",
+    "eslint-config",
+    "eslintconfig",
+    "flat-config",
+    "eslint-9",
+    "deprecated",
+    "pawl"
+  ],
+  "homepage": "https://pawl.santi020k.com/guide/migrate/",
+  "bugs": {
+    "url": "https://github.com/santi020k/pawl/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/santi020k/eslint-config-santi020k.git"
+  },
+  "license": "MIT",
+  "author": {
+    "name": "Santiago Molina",
+    "url": "https://santi020k.com"
+  },
   "type": "module",
-  "main": "./dist/index.js",
-  "module": "./dist/index.js",
-  "types": "./dist/index.d.ts",
   "exports": {
     ".": {
-      "import": "./dist/index.js",
-      "types": "./dist/index.d.ts"
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
     },
     "./package.json": "./package.json",
     "./*": {
-      "import": "./dist/*.js",
-      "types": "./dist/*.d.ts"
+      "types": "./dist/*.d.ts",
+      "import": "./dist/*.js"
     }
   },
+  "main": "./dist/index.js",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
   "files": [
     "dist",
     "README.md",
     "LICENSE"
   ],
   "scripts": {
-    "dev": "npm run build -- --watch ./src",
-    "build": "tsup src/index.ts --format esm --dts",
-    "build:dev": "tsup --watch",
-    "build:prod": "rm -rf ./dist && env NODE_ENV=production tsup",
-    "build:watch": "tsup --watch",
-    "inspector": "npx @eslint/config-inspector@latest",
-    "lint": "eslint . --report-unused-disable-directives",
-    "lint:fix": "npm run lint -- --fix --max-warnings=0",
-    "pre-commit": "lint-staged",
-    "pre-push": "npm run build && npm run lint:fix",
-    "prepare": "husky config/.husky",
-    "test": "not yet"
-  },
-  "repository": {
-    "type": "git",
-    "url": "git+https://github.com/santi020k/eslint-config-santi020k.git"
-  },
-  "bugs": {
-    "url": "https://github.com/santi020k/eslint-config-santi020k/issues"
-  },
-  "homepage": "https://github.com/santi020k/eslint-config-santi020k#readme",
-  "keywords": [
-    "eslint",
-    "config",
-    "santi020k"
-  ],
-  "author": "santi020k",
-  "contributors": [
-    "Santiago Molina <info@santi020k.me>"
-  ],
-  "license": "MIT",
-  "publishConfig": {
-    "access": "public"
-  },
-  "engines": {
-    "node": "^18.18.0 || ^20.9.0 || >=21.1.0"
-  },
-  "devDependencies": {
-    "@eslint/config-inspector": "^1.4.2",
-    "@types/node": "^25.2.1",
-    "cz-conventional-changelog": "^3.3.0",
-    "esbuild": "^0.27.3",
-    "husky": "^9.1.7",
-    "lint-staged": "^16.2.7",
-    "react": "^19.2.4",
-    "react-dom": "^19.2.4",
-    "tslib": "^2.8.1",
-    "tsup": "^8.5.1",
-    "typescript": "^5.9.3",
-    "yalc": "^1.0.0-pre.53"
+    "build": "tsup",
+    "check": "quality check",
+    "commit": "commitprompt",
+    "hooks:install": "quality hooks install",
+    "lint": "pawl check",
+    "lint:fix": "pawl fix",
+    "lint:spell": "tilde check",
+    "og": "santi-og generate",
+    "test": "pnpm run build && node --test \"tests/*.test.mjs\"",
+    "typecheck": "tsc --noEmit"
   },
   "dependencies": {
-    "@cspell/eslint-plugin": "^9.6.4",
-    "@eslint/compat": "^2.0.2",
-    "@eslint/js": "^9.39.2",
+    "@cspell/eslint-plugin": "^9.8.0",
+    "@eslint/compat": "^2.1.1",
+    "@eslint/config-helpers": "^0.7.0",
+    "@eslint/eslintrc": "^3.3.7",
+    "@eslint/js": "^9.39.5",
     "@eslint/markdown": "^7.5.1",
-    "@next/eslint-plugin-next": "^16.1.6",
+    "@next/eslint-plugin-next": "^16.5.3",
     "@stencil-community/eslint-plugin": "^0.10.0",
-    "@stylistic/eslint-plugin": "^5.7.1",
-    "@typescript-eslint/eslint-plugin": "^8.54.0",
-    "@typescript-eslint/type-utils": "^8.54.0",
-    "cross-dirname": "^0.1.0",
-    "eslint": "^9.39.2",
+    "@stylistic/eslint-plugin": "^5.10.0",
+    "@typescript-eslint/eslint-plugin": "^8.77.0",
+    "@typescript-eslint/parser": "^8.77.0",
+    "@typescript-eslint/type-utils": "^8.77.0",
+    "@typescript-eslint/utils": "^8.77.0",
+    "eslint": "^9.39.5",
     "eslint-config-expo": "^10.0.0",
     "eslint-config-standard": "^17.1.0",
-    "eslint-plugin-astro": "^1.5.0",
-    "eslint-plugin-expo": "^1.0.0",
-    "eslint-plugin-i18next": "^6.1.3",
+    "eslint-plugin-astro": "^1.7.0",
+    "eslint-plugin-expo": "^1.1.0",
+    "eslint-plugin-i18next": "^6.1.5",
     "eslint-plugin-import": "^2.32.0",
     "eslint-plugin-jsx-a11y": "^6.10.2",
-    "eslint-plugin-mdx": "^3.6.2",
-    "eslint-plugin-n": "^17.23.2",
-    "eslint-plugin-promise": "^7.2.1",
+    "eslint-plugin-mdx": "^3.9.5",
+    "eslint-plugin-n": "^17.24.0",
+    "eslint-plugin-promise": "^7.3.0",
     "eslint-plugin-react": "^7.37.5",
-    "eslint-plugin-react-hooks": "^7.0.1",
+    "eslint-plugin-react-hooks": "^7.1.1",
     "eslint-plugin-simple-import-sort": "^12.1.1",
-    "eslint-plugin-sonarjs": "^3.0.6",
-    "eslint-plugin-tailwindcss": "^3.18.2",
-    "eslint-plugin-testing-library": "^7.15.4",
-    "eslint-plugin-unused-imports": "^4.3.0",
+    "eslint-plugin-tailwindcss": "^3.18.3",
+    "eslint-plugin-testing-library": "^7.16.3",
+    "eslint-plugin-unused-imports": "^4.4.1",
     "eslint-plugin-vitest": "^0.5.4",
-    "globals": "^17.3.0",
-    "typescript-eslint": "^8.54.0"
+    "globals": "^17.15.1",
+    "typescript-eslint": "^8.77.0"
   },
-  "overrides": {
-    "eslint-config-standard": "$eslint-config-standard",
-    "eslint-plugin-promise": "$eslint-plugin-promise",
-    "eslint-plugin-n": "$eslint-plugin-n",
-    "typescript-eslint": "$typescript-eslint",
-    "@typescript-eslint/eslint-plugin": "$@typescript-eslint/eslint-plugin",
-    "@typescript-eslint/type-utils": "$@typescript-eslint/type-utils",
-    "eslint": "$eslint"
+  "devDependencies": {
+    "@biomejs/biome": "2.6.11",
+    "@santi020k/commitprompt": "2.1.0",
+    "@santi020k/og": "2.0.1",
+    "@santi020k/pawl": "1.1.0",
+    "@santi020k/pawl-policy": "1.1.0",
+    "@santi020k/quality": "4.5.1",
+    "@santi020k/tilde": "1.1.0",
+    "@types/node": "^26.6.12",
+    "react": "^19.3.1",
+    "tailwindcss": "^3.4.19",
+    "tsup": "^9.0.0",
+    "typescript": "npm:@typescript/typescript6@^6.0.2",
+    "typescript-7": "npm:typescript@^7.1.2"
   },
-  "lint-staged": {
-    "*.{js, jsx, ts, tsx, md}": [
-      "npm run lint:fix"
-    ]
+  "packageManager": "pnpm@12.30.1",
+  "engines": {
+    "node": "^20.19.0 || ^22.13.0 || >=24"
   },
-  "config": {
-    "commitizen": {
-      "path": "./node_modules/cz-conventional-changelog"
-    }
+  "publishConfig": {
+    "access": "public"
   }
 }
