@@ -1,6 +1,6 @@
 {
   "name": "@santi020k/eslint-config-santi020k",
-  "version": "3.2.8",
+  "version": "3.2.9",
   "description": "Retired ESLint 9 flat config for JavaScript, TypeScript and React. Move to Pawl: https://pawl.santi020k.com",
   "keywords": [
     "eslint",
