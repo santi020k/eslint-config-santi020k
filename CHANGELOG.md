@@ -16,6 +16,8 @@
 
 - Raise the oldest accepted version of most dependencies to the newest release within the same major version. A project that already installs current versions gets the same rules at the same levels.
 
+- Declare the Node.js versions the package really needs: 20.19 or later, 22.13 or later, or 24 and later. 3.2.8 also listed Node.js 18, but its `@eslint/compat` dependency already required this newer range.
+
 - List `@eslint/eslintrc`, `@typescript-eslint/parser` and `@typescript-eslint/utils`, which the package already imported, so strict package managers can resolve them.
 
 - Remove `eslint-plugin-sonarjs` and `cross-dirname`. No rule used them, and `eslint-plugin-sonarjs` brought in packages with known advisories.
