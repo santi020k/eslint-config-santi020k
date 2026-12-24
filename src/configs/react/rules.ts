@@ -1,6 +1,5 @@
-import { groups } from 'configs/js/rules.ts'
-
 import type { TSESLint } from '@typescript-eslint/utils'
+import { groups } from '../js/rules.ts'
 
 const rules: TSESLint.Linter.RulesRecord = {
   'react/react-in-jsx-scope': 'off',
@@ -13,10 +12,7 @@ const rules: TSESLint.Linter.RulesRecord = {
   'react/no-danger-with-children': 'warn',
   'react/no-unstable-nested-components': 'warn',
   'react/self-closing-comp': ['warn', { component: true, html: true }],
-  'react/jsx-curly-brace-presence': [
-    'warn',
-    { props: 'never', children: 'never' }
-  ],
+  'react/jsx-curly-brace-presence': ['warn', { props: 'never', children: 'never' }],
   'react/jsx-curly-newline': 'warn',
   'react/destructuring-assignment': 'warn',
   'react/jsx-pascal-case': 'warn',

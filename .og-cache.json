@@ -1,0 +1,13 @@
+{
+  "cacheKey": "preset-v8",
+  "entries": {
+    "social-preview.png": {
+      "baseDirectory": "docs/assets",
+      "digest": "f6a328790e3f0e6854809ced1255ff285e4dc6fd7cfaa1b4e51ae8e78b36f902",
+      "fingerprint": "da6aa1226a633c519cbb88f61e29209b248fc2211fe9e35db70f9269914b87c7",
+      "output": "social-preview.png"
+    }
+  },
+  "generatorVersion": "2.0.1",
+  "version": 3
+}

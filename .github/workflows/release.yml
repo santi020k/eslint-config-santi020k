@@ -1,33 +1,74 @@
-name: Releases
+name: Release
 
+# Only a maintainer starts this. A push or merge to main never versions, tags or publishes anything.
+#
+# A release is prepared on a release/v<version> branch with `quality release version` and merged through
+# a pull request. This workflow then builds and tests that commit again. With `publish` checked, it publishes
+# the version if npm does not have it, waits until npm serves it, and creates the v<version> tag and its
+# GitHub Release. Running it again after a finished release changes nothing.
 on:
-  push:
-    branches:
-      - main
+  workflow_dispatch:
+    inputs:
+      publish:
+        description: Publish to npm, tag and create the GitHub Release. Leave it off to preview.
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release
+  cancel-in-progress: false
 
 jobs:
-  changelog:
-    runs-on: ubuntu-latest
+  verify:
+    name: Verify
+    if: github.ref == 'refs/heads/main'
+    uses: ./.github/workflows/ci.yml
 
+  release:
+    name: Publish or preview
+    needs: verify
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    environment:
+      name: npm
+      url: https://www.npmjs.com/package/@santi020k/eslint-config-santi020k
+    permissions:
+      # Creates the tag and the GitHub Release.
+      contents: write
+      # npm trusted publishing exchanges this for a short-lived token, so no npm token is stored.
+      id-token: write
     steps:
-      - name: Check out repository
-        uses: actions/checkout@v3
-
-      - name: Generate Conventional Changelog
-        id: changelog
-        uses: TriPSs/conventional-changelog-action@v3.7.1
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          github-token: ${{ secrets.PA_TOKEN }}
-          version-file: './package.json,./package-lock.json'
-
-      - name: Create GitHub Release
-        if: ${{ steps.changelog.outputs.skipped == 'false' }}
-        uses: actions/create-release@v1
+          fetch-depth: 0
+          # The token stays out of .git/config, so installing and building the project cannot push.
+          persist-credentials: false
+      - uses: santi020k/quality/actions/setup-pnpm@92057e0741feb659d2e6b7fc7adea1a91fbea2fb # v4.5.1
+        with:
+          cache-save: default-branch
+          node-version-file: .nvmrc
+      # npm 11 supports trusted publishing. npm 12 prints `npm view --json` fields as arrays, which
+      # Quality 4.5 does not expect.
+      - name: Install npm with trusted publishing support
+        run: |
+          npm install --global npm@11.21.3
+          test "$(npm --version)" = "11.21.3"
+      - uses: santi020k/quality/actions/setup-quality@92057e0741feb659d2e6b7fc7adea1a91fbea2fb # v4.5.1
+      - name: Show what a release would do
         env:
-          GITHUB_TOKEN: ${{ secrets.PA_TOKEN }}
-        with:
-          tag_name: ${{ steps.changelog.outputs.tag }}
-          release_name: ${{ steps.changelog.outputs.tag }}
-          body: ${{ steps.changelog.outputs.clean_changelog }}
-          draft: false
-          prerelease: false
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          quality release check
+          quality release publish --dry-run
+      - name: Publish, tag and create the GitHub Release
+        if: inputs.publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+          NPM_CONFIG_PROVENANCE: "true"
+        run: |
+          # Git asks gh for credentials, and gh reads GH_TOKEN, which only the release steps have.
+          gh auth setup-git
+          quality release publish

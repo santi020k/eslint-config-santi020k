@@ -1,212 +1,100 @@
-# @santi020k/eslint-config-santi020k
+<p align="center">
+  <a href="https://pawl.santi020k.com/guide/migrate/">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/santi020k/eslint-config-santi020k/main/docs/assets/readme/hero-dark.svg">
+      <img src="https://raw.githubusercontent.com/santi020k/eslint-config-santi020k/main/docs/assets/readme/hero-light.svg" alt="eslint-config-santi020k is retired. Continue with Pawl." width="1200" height="360">
+    </picture>
+  </a>
+</p>
 
-> **Repository note:** Historical ESLint flat config package. **New work** lives in [**@santi020k/eslint-config-basic**](https://github.com/santi020k/eslint-config-basic) ([npm](https://www.npmjs.com/package/@santi020k/eslint-config-basic)).
+<h1 align="center">@santi020k/eslint-config-santi020k</h1>
 
-> ⚠️ **DEPRECATED** — This package is no longer actively maintained.
+> **This package is retired. Move to [Pawl](https://pawl.santi020k.com/).**
 >
-> I have moved all my efforts to a new, more powerful library: **[@santi020k/eslint-config-basic](https://www.npmjs.com/package/@santi020k/eslint-config-basic)**.
-> Version **1.0** is now available and ready to use. Please migrate to the new package for the latest features, improvements, and ongoing support.
+> Pawl reads your current ESLint config, keeps the rules it can carry over, and records existing findings in a baseline so
+> your first run passes. Preview it without changing a file:
 >
-> ```bash
-> npm install @santi020k/eslint-config-basic --save-dev
+> ```sh
+> npx @santi020k/pawl migrate --dry-run
 > ```
 
----
+<p align="center">
+  <a href="#move-to-pawl">Move to Pawl</a> ·
+  <a href="https://pawl.santi020k.com/guide/migrate/">Migration guide</a> ·
+  <a href="https://github.com/santi020k/pawl">Pawl on GitHub</a> ·
+  <a href="#if-you-still-use-this-package">Reference for existing projects</a>
+</p>
 
-Welcome to **@santi020k/eslint-config-santi020k**, a comprehensive and opinionated ESLint configuration package for JavaScript, TypeScript, React, and other frameworks. Born from a desire to eliminate bad practices and ensure high-quality code, this configuration automates code quality checks and reduces cognitive load during code reviews by enforcing a consistent coding style across your projects.
+## Move to Pawl
 
-## Why Use This Configuration?
+You need Node.js 22.18 or later and an `eslint.config.*` file. If you use the `Vitest` option, move to TypeScript 6 first,
+because Pawl installs a Vitest plugin that needs it. Commit your work, then run these from the project root:
 
-- **Consistency:** Enforces a uniform coding style, reducing code discrepancies and easing collaboration.
-- **Quality:** Promotes best practices and helps avoid common pitfalls in JavaScript, TypeScript, Frameworks, Libraries, Tools and more.
-- **Automation:** Catches issues early in the development process, minimizing manual code review effort.
-- **Customization:** While it comes with strong opinions, you can tailor it to suit your project's specific needs.
+```sh
+# 1. Update to 3.2.9. Older versions set a rule that stops Pawl after the migration
+npm install --save-dev eslint@9 @santi020k/eslint-config-santi020k@3.2.9
 
-## Installation
+# 2. Preview what Pawl keeps and what it leaves out
+npx @santi020k/pawl migrate --dry-run
 
-Before installing, make sure you have ESLint (version 9.0.0 or later) installed:
+# 3. Write the policy, install the tools and record existing findings in a baseline
+npx @santi020k/pawl migrate
 
-```bash
-npm install eslint --save-dev
+# 4. Remove this package and the copy of your old config, then check the project
+npm uninstall @santi020k/eslint-config-santi020k
+rm eslint.config.before-pawl.js
+npx --no pawl check
 ```
 
-Then, install the configuration package. **Important:** I recommend using a fixed version (do not use `^` or `~`), as any new functionality or change may introduce new linter errors that require manual updates.
+Read `.pawl/migration.md` before you commit. It lists what Pawl kept, what its formatter now does and what needs a
+decision from you.
 
-```bash
-npm install @santi020k/eslint-config-santi020k --save-dev
+### If you must keep a plain ESLint config
+
+[`@santi020k/eslint-config-basic`](https://github.com/santi020k/eslint-config-basic) is an ESLint 10 flat config in
+maintenance mode. New work goes into Pawl, so choose it only when you cannot add another tool.
+
+## If you still use this package
+
+Version 3.2.9 is the last planned release. It works with ESLint 9 only and no longer receives new rules, dependency
+updates or security fixes. Pin the exact version:
+
+```sh
+npm install --save-dev --save-exact eslint@9 @santi020k/eslint-config-santi020k@3.2.9
 ```
-
-## Usage
-
-Create an `eslint.config.js` file (or update your existing one) and extend **@santi020k/eslint-config-santi020k** based on your project type.
-
-### Basic Usage
-
-For a basic JavaScript/Node.js project:
 
 ```js
-import { eslintConfig } from '@santi020k/eslint-config-santi020k'
-
-export default [
-  ...eslintConfig()
-  // Your custom config
-]
-```
-
-### Advanced Usage
-
-For projects that require specific configurations (e.g., TypeScript, React, Next.js, ...Etc), use the appropriate options:
-
-```js
-import { ConfigOption, eslintConfig } from '@santi020k/eslint-config-santi020k'
-
-// TypeScript project
-export default [
-  ...eslintConfig({ config: [ConfigOption.Ts] })
-  // Your custom config
-]
-
-// React project
-export default [
-  ...eslintConfig({ config: [ConfigOption.React] })
-  // Your custom config
-]
-
-// TypeScript and React project
-export default [
-  ...eslintConfig({ config: [ConfigOption.React, ConfigOption.Ts] })
-  // Your custom config
-]
-
-// Next.js project
-export default [
-  ...eslintConfig({ config: [ConfigOption.Next] })
-  // Your custom config
-]
-
-// Expo project (Beta)
-export default [
-  ...eslintConfig({ config: [ConfigOption.Expo] })
-  // Your custom config
-]
-
-// Astro project (beta, supports Astro with React)
-export default [
-  ...eslintConfig({ config: [ConfigOption.Astro] })
-  // Your custom config
-]
-```
-
-### Optional Usage
-
-There are additional optional parameters to add support for other front-end/back-end technologies. This enables you to extend support as needed:
-
-```js
+// eslint.config.js
 import { ConfigOption, eslintConfig, OptionalOption } from '@santi020k/eslint-config-santi020k'
 
 export default [
   ...eslintConfig({
-    config: [ConfigOption.Next, ConfigOption.Ts],
-    optionals: [
-      // Spell checker
-      OptionalOption.Cspell,
-      // TailwindCss
-      OptionalOption.Tailwind,
-      // Vitest and testing-library
-      OptionalOption.Vitest,
-      // I18next
-      OptionalOption.I18next,
-      // Mdx
-      OptionalOption.Mdx,
-      // Markdown
-      OptionalOption.Markdown,
-      // Stencil
-      OptionalOption.Stencil
-    ]
+    config: [ConfigOption.React, ConfigOption.Ts],
+    optionals: [OptionalOption.Vitest]
   })
-  // Your custom config
 ]
 ```
 
-### Settings Usage (Experimental)
+| Option      | Values                                                                                    | Notes                                                                                           |
+| ----------- | ----------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------- |
+| `config`    | `ConfigOption`: `Ts`, `React`, `Next`, `Astro`, `Expo`                                    | `Next`, `Astro` and `Expo` include the React rules. JavaScript rules are always on.             |
+| `optionals` | `OptionalOption`: `Vitest`, `Tailwind`, `Stencil`, `Mdx`, `Markdown`, `Cspell`, `I18next` | `Tailwind` needs Tailwind CSS 3. `Cspell` and `I18next` only add the plugin; turn on its rules. |
+| `settings`  | `SettingOption`: `Gitignore`                                                              | Skips the files your `.gitignore` lists.                                                        |
 
-This experimental option allows ESLint to honor your `.gitignore` file:
+See the [changelog](CHANGELOG.md) for 3.2.9 and the [security policy](SECURITY.md) for the advisories that remain.
 
-```js
-import { eslintConfig, SettingOption } from '@santi020k/eslint-config-santi020k'
+## Development
 
-export default [
-  ...eslintConfig({
-    // ESLint will ignore files specified in .gitignore
-    settings: [SettingOption.Gitignore]
-  })
-  // Your custom config
-]
+Use Node.js 22 and pnpm. `pnpm test` builds the package and lints a sample file with every option.
+
+```sh
+pnpm install
+quality hooks install
+quality check
 ```
 
-## Opinionated but Flexible
+[AGENTS.md](AGENTS.md) explains what a retired package may still change and how a maintainer starts a release.
 
-This ESLint configuration is based on my personal preferences and practices, and it may evolve over time. **Important:** I recommend using a fixed version to avoid unexpected changes that might introduce new linter errors. To ensure stability, do not use `^` or `~` when specifying the version. If a rule feels too strict, consider changing it from an error to a warning to allow more flexibility during development.
+## License
 
-## Scripts
-
-Add the following useful scripts to your `package.json`:
-
-```json
-"scripts": {
-  "lint": "eslint . --report-unused-disable-directives",
-  "lint:fix": "npm run lint -- --fix"
-}
-```
-
-## How to Implement in an Existing Project
-
-1. **Install the Dependencies:** Ensure that both ESLint and this configuration package are installed.
-2. **Update Your ESLint Configuration:** Extend **@santi020k/eslint-config-santi020k** in your ESLint configuration file as shown above.
-3. **Run ESLint:** Lint your project files and automatically fix issues if possible:
-
-   ```bash
-   npm run lint
-   npm run lint:fix
-   ```
-
-4. **Adjust as Necessary:** Review and modify the linting rules based on your project's needs. Some rules might be too strict or not applicable; feel free to disable or adjust them.
-
-## Future Features
-
-- [ ] Unit testing
-- [ ] Enhanced documentation
-- [ ] Additional framework support:
-  - [ ] Vue
-  - [ ] Angular
-  - [ ] Astro (Process)
-- [X] Refactored rules structure (previously duplicated configurations)
-
-## Contributing
-
-If you encounter any issues or have suggestions for improvements, please open an issue or submit a pull request on the [GitHub repository](https://github.com/santi020k/eslint-config-santi020k).
-
-## Acknowledgements
-
-Special thanks to the developers and maintainers of the following libraries, which form the backbone of this ESLint configuration:
-
-- eslint-config-standard
-- eslint-plugin-import
-- eslint-plugin-jsx-a11y
-- eslint-plugin-n
-- eslint-plugin-promise
-- eslint-plugin-react
-- eslint-plugin-react-hooks
-- eslint-plugin-simple-import-sort
-- eslint-plugin-sonarjs
-- eslint-plugin-unused-imports
-- @stylistic/eslint-plugin
-- @typescript-eslint
-- @cspell/eslint-plugin
-- eslint-plugin-tailwindcss
-- eslint-plugin-vitest
-- ...and many others
-
-Their ongoing contributions help maintain the high standards of code quality we all strive for.
-
-Thank you for using **@santi020k/eslint-config-santi020k**. Together, let's write cleaner, more maintainable code!
+[MIT](LICENSE) © [Santiago Molina](https://santi020k.com)

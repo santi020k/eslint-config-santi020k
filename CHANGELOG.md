@@ -1,3 +1,27 @@
+# Changelog
+
+## 3.2.9
+
+### Patch Changes
+
+- Point to [Pawl](https://pawl.santi020k.com/guide/migrate/) in the deprecation notice, the README and the package details. The notice used to name `@santi020k/eslint-config-basic`, which is itself in maintenance mode.
+
+- Load in a project without a `.gitignore`. Importing the package failed with `ENOENT` there, even when `SettingOption.Gitignore` was off.
+
+- Fix `ConfigOption.Expo`, which always failed with `Cannot redefine plugin "import"`.
+
+- Carry the rule list of `eslint-config-standard` inside the package. As a dependency, it asked for ESLint 8 and an old `eslint-plugin-n`, which made npm print peer warnings and install the wrong plugin version for Pawl.
+
+- Stop setting `@typescript-eslint/indent`, which typescript-eslint 8 no longer has. It was off, so results stay the same, but it stopped Pawl after a migration.
+
+- Raise the oldest accepted version of most dependencies to the newest release within the same major version. A project that already installs current versions gets the same rules at the same levels.
+
+- Declare the Node.js versions the package really needs: 20.19 or later, 22.13 or later, or 24 and later. 3.2.8 also listed Node.js 18, but its `@eslint/compat` dependency already required this newer range.
+
+- List `@eslint/eslintrc`, `@typescript-eslint/parser` and `@typescript-eslint/utils`, which the package already imported, so strict package managers can resolve them.
+
+- Remove `eslint-plugin-sonarjs` and `cross-dirname`. No rule used them, and `eslint-plugin-sonarjs` brought in packages with known advisories.
+
 ## [3.2.8](https://github.com/santi020k/eslint-config-santi020k/compare/v3.2.7...v3.2.8) (2026-04-02)
 
 

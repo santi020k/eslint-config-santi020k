@@ -1,7 +1,6 @@
-import { rules } from './rules.ts'
-
 import pluginNext from '@next/eslint-plugin-next'
 import type { TSESLint } from '@typescript-eslint/utils'
+import { rules } from './rules.ts'
 
 const nextConfig = [
   {

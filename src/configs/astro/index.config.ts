@@ -1,11 +1,9 @@
+import type { TSESLint } from '@typescript-eslint/utils'
 import pluginAstro from 'eslint-plugin-astro'
-
 import { rules } from './rules.ts'
 
-import type { TSESLint } from '@typescript-eslint/utils'
-
 const astroConfig = [
-  ...pluginAstro.configs.recommended as TSESLint.FlatConfig.ConfigArray,
+  ...(pluginAstro.configs.recommended as TSESLint.FlatConfig.ConfigArray),
   {
     files: ['**/*.astro'],
     name: 'custom-astro',

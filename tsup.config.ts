@@ -1,18 +1,12 @@
-import type { Options } from 'tsup'
+import { defineConfig } from 'tsup'
 
-const env = process.env.NODE_ENV
-
-export const tsup: Options = {
-  splitting: true,
-  clean: false, // clean up the dist folder
-  dts: false, // generate dts files
-  format: ['esm'], // generate esm files
-  minify: false,
-  // bundle: env === 'production',
-  skipNodeModulesBundle: true,
-  entryPoints: ['src/index.ts'],
-  watch: env === 'development',
-  target: 'es2020',
-  outDir: 'dist',
-  entry: ['src/**/*.ts'] // include all files under src
-}
+export default defineConfig({
+  entry: ['src/index.ts'],
+  format: 'esm',
+  target: 'es2022',
+  dts: true,
+  clean: true,
+  // The package only needs the rule list. As a dependency, its ESLint 8 peers made npm install old plugins.
+  noExternal: ['eslint-config-standard'],
+  skipNodeModulesBundle: true
+})

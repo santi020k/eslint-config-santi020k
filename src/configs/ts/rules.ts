@@ -1,11 +1,10 @@
-import { rules as rulesJS } from 'configs/js/rules.ts'
+import { rules as rulesJS } from '../js/rules.ts'
 
 const rules = {
-  // ! js rules are not enabled in ts files, eslint rules would be duplicated, this can be improved in the future
+  // The JavaScript rules only match JavaScript files, so TypeScript files need their own copy.
   ...rulesJS,
   semi: 'off',
   'no-unused-vars': 'off',
-  '@typescript-eslint/indent': 'off',
   '@typescript-eslint/no-unused-vars': [
     'warn',
     {
