@@ -1,8 +1,10 @@
 # Spelling policy for Tilde. Accept a project word with `pnpm exec tilde ignore <word>`.
 languages = ["en"]
 words = [
+  "aboukhadijeh",
   "commitprompt",
   "commonmark",
+  "feross",
   "multilines", # react/jsx-wrap-multilines
   "pricng", # The typo that tests/config.test.mjs expects CSpell to report
   "santi",

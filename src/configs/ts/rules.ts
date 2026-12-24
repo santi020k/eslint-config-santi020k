@@ -5,7 +5,6 @@ const rules = {
   ...rulesJS,
   semi: 'off',
   'no-unused-vars': 'off',
-  '@typescript-eslint/indent': 'off',
   '@typescript-eslint/no-unused-vars': [
     'warn',
     {
