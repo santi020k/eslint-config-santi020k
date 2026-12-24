@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="360" viewBox="0 0 1200 360" role="img" aria-labelledby="title description" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Arial,sans-serif">
+  <title id="title">eslint-config-santi020k is retired. Continue with Pawl.</title>
+  <desc id="description">A faded hexagon, the old package, points to the Pawl ratchet wheel.</desc>
+  <rect width="1200" height="360" rx="24" fill="#14231d"/>
+  <text x="66" y="100" font-size="23" font-weight="600" fill="#bcf34f" letter-spacing="1">Retired   /   ESLint 9 flat config</text>
+  <text x="63" y="188" font-size="60" font-weight="700" fill="#f1f6e8" letter-spacing="-2">eslint-config-santi020k</text>
+  <text x="65" y="262" font-size="38" font-weight="500" fill="#f1f6e8" letter-spacing="-.6">Continue with Pawl.</text>
+  <g fill="none" stroke="#4f665a" stroke-linejoin="round">
+    <polygon points="790,131 832.4,155.5 832.4,204.5 790,229 747.6,204.5 747.6,155.5" stroke-width="10"/>
+    <path d="M770 168H810M770 192H796" stroke-width="10" stroke-linecap="round"/>
+  </g>
+  <path d="M858 180H892M880 166L894 180L880 194" fill="none" stroke="#bcf34f" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+  <g transform="translate(922 66) scale(3.5625)">
+    <rect width="64" height="64" rx="14" fill="#bcf34f"/>
+    <path fill="#14231d" d="M28.35 11.32Q36.37 11.46 43.15 21.96 L48.09 18.50Q51.97 25.51 46.27 36.64 L51.73 39.18Q47.61 46.05 35.12 46.67 L35.65 52.68Q27.63 52.54 20.85 42.04 L15.91 45.50Q12.03 38.49 17.73 27.36 L12.27 24.82Q16.39 17.95 28.88 17.33Z"/>
+    <circle cx="32" cy="32" r="8" fill="#bcf34f"/>
+  </g>
+</svg>
