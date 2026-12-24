@@ -1,16 +1,10 @@
-import { getDirname } from 'cross-dirname'
+import { dirname } from 'node:path'
+import { fileURLToPath } from 'node:url'
 
 import { FlatCompat } from '@eslint/eslintrc'
 
-// Initialize FlatCompat with the base directory and recommended configurations
-const flatCompat = new FlatCompat({
-  baseDirectory: getDirname(),
+/** Resolves eslintrc-style plugins and configs from this package, not from the project that uses it. */
+export const flatCompat = new FlatCompat({
+  baseDirectory: dirname(fileURLToPath(import.meta.url)),
   recommendedConfig: {}
 })
-
-/**
- * Exporting the compat object for use in other modules
- */
-export {
-  flatCompat
-}

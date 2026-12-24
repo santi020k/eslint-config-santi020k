@@ -1,4 +1,4 @@
-import { groups } from 'configs/js/rules.ts'
+import { groups } from '../js/rules.ts'
 
 const rules = {
   'simple-import-sort/imports': [

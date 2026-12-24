@@ -1,12 +1,9 @@
-// @ts-check
+import { fixupConfigRules } from '@eslint/compat'
+import type { TSESLint } from '@typescript-eslint/utils'
 import pluginReactConfig from 'eslint-plugin-react/configs/recommended.js'
 import pluginReactHooks from 'eslint-plugin-react-hooks'
 import globals from 'globals'
-
 import { rules } from './rules.ts'
-
-import { fixupConfigRules } from '@eslint/compat'
-import type { TSESLint } from '@typescript-eslint/utils'
 
 const languageOptions = {
   ecmaVersion: 'latest',

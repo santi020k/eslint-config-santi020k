@@ -15,7 +15,8 @@ const stencil = [
       '@stencil-community/ban-prefix': ['error', ['stencil', 'stnl', 'st']],
       '@stencil-community/decorators-context': 'error',
       '@stencil-community/decorators-style': [
-        'error', {
+        'error',
+        {
           prop: 'inline',
           state: 'inline',
           element: 'inline',
@@ -23,7 +24,8 @@ const stencil = [
           method: 'multiline',
           watch: 'multiline',
           listen: 'multiline'
-        }],
+        }
+      ],
       '@stencil-community/element-type': 'error',
       '@stencil-community/host-data-deprecated': 'error',
       '@stencil-community/methods-must-be-public': 'error',

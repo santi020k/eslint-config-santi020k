@@ -6,12 +6,4 @@ import { stencil } from './stencil.ts'
 import { tailwind } from './tailwind.ts'
 import { vitest } from './vitest.ts'
 
-export {
-  cspell,
-  tailwind,
-  vitest,
-  i18next,
-  stencil,
-  mdx,
-  markdown
-}
+export { cspell, i18next, markdown, mdx, stencil, tailwind, vitest }

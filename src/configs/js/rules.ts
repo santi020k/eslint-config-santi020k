@@ -10,7 +10,7 @@ const groups = [
   ['^(organisms|@/organisms|@organisms)(/.*|$)'],
   ['^(templates|@/templates|@templates)(/.*|$)'],
   ['^(pages|@/pages|@pages)(/.*|$)'],
-  // Other posible folders
+  // Other possible folders
   ['^(store|@/store|@store)(/.*|$)'],
   ['^(api|@/api|@api)(/.*|$)'],
   ['^(contexts|@/contexts|@contexts)(/.*|$)'],
@@ -51,29 +51,29 @@ const rules: TSESLint.Linter.RulesRecord = {
   '@stylistic/arrow-parens': ['warn', 'as-needed'],
   '@stylistic/dot-location': ['warn', 'property'],
   '@stylistic/function-call-argument-newline': ['warn', 'never'],
-  '@stylistic/object-property-newline': [
-    'warn',
-    { allowAllPropertiesOnSameLine: true }
-  ],
+  '@stylistic/object-property-newline': ['warn', { allowAllPropertiesOnSameLine: true }],
   '@stylistic/multiline-ternary': ['warn', 'always-multiline'],
-  '@stylistic/member-delimiter-style': ['error', {
-    multiline: {
-      delimiter: 'none',
-      requireLast: false
-    },
-    singleline: {
-      delimiter: 'comma',
-      requireLast: false
-    },
-    overrides: {
-      interface: {
-        multiline: {
-          delimiter: 'none',
-          requireLast: false
+  '@stylistic/member-delimiter-style': [
+    'error',
+    {
+      multiline: {
+        delimiter: 'none',
+        requireLast: false
+      },
+      singleline: {
+        delimiter: 'comma',
+        requireLast: false
+      },
+      overrides: {
+        interface: {
+          multiline: {
+            delimiter: 'none',
+            requireLast: false
+          }
         }
       }
     }
-  }],
+  ],
   '@stylistic/no-extra-parens': 'off',
   '@stylistic/max-len': [
     'warn',
@@ -136,7 +136,10 @@ const rules: TSESLint.Linter.RulesRecord = {
   'no-fallthrough': 'warn',
   eqeqeq: 'warn',
   'no-constant-binary-expression': 'warn',
-  '@stylistic/lines-around-comment': ['error', { allowClassStart: true, beforeLineComment: false, allowBlockStart: true }],
+  '@stylistic/lines-around-comment': [
+    'error',
+    { allowClassStart: true, beforeLineComment: false, allowBlockStart: true }
+  ],
   'import/no-duplicates': 'warn',
   'valid-typeof': 'warn',
   'no-constant-condition': 'warn',
@@ -155,4 +158,4 @@ const rules: TSESLint.Linter.RulesRecord = {
   '@stylistic/operator-linebreak': ['error', 'after']
 }
 
-export { rules, groups }
+export { groups, rules }
